@@ -1,0 +1,42 @@
+[
+  {
+    "name": "nominal",
+    "ver": 1,
+    "seq": 0,
+    "temp": 2150,
+    "status": 0,
+    "frame": "a501000866000e45"
+  },
+  {
+    "name": "negatif",
+    "ver": 1,
+    "seq": 1,
+    "temp": -1234,
+    "status": 3,
+    "frame": "a50101fb2e0376f5"
+  },
+  {
+    "name": "zero",
+    "ver": 1,
+    "seq": 255,
+    "temp": 0,
+    "status": 0,
+    "frame": "a501ff0000004dcb"
+  },
+  {
+    "name": "sature_haut",
+    "ver": 1,
+    "seq": 10,
+    "temp": 20000,
+    "status": 0,
+    "frame": "a5010a30d4007285"
+  },
+  {
+    "name": "sature_bas",
+    "ver": 1,
+    "seq": 11,
+    "temp": -5000,
+    "status": 0,
+    "frame": "a5010bf06000f00f"
+  }
+]
