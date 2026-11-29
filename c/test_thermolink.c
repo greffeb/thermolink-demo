@@ -20,7 +20,7 @@ static void test_golden(void)
         uint8_t out[TL_FRAME_LEN];
         tl_encode(&golden[i].msg, out);
         CHECK(memcmp(out, golden[i].frame, TL_FRAME_LEN) == 0,
-              "vecteur doré %u (%s) : trame différente", (unsigned)i, golden[i].name);
+              "golden %u (%s) : trame incorrecte", (unsigned)i, golden[i].name);
     }
 }
 
@@ -30,7 +30,7 @@ static void test_reject_bad_crc(void)
     tl_msg_t m = {1, 7, 2150, 0}, d;
     tl_encode(&m, f);
     f[7] ^= 0x01u;
-    CHECK(tl_decode(f, TL_FRAME_LEN, &d) == TL_ERR_CRC, "CRC corrompu non détecté");
+    CHECK(tl_decode(f, TL_FRAME_LEN, &d) == TL_ERR_CRC, "CRC corrompu non signale");
 }
 
 static void test_roundtrip(void)
@@ -38,7 +38,7 @@ static void test_roundtrip(void)
     uint8_t f[TL_FRAME_LEN];
     tl_msg_t m = {1, 42, -1234, 0x03}, d;
     tl_encode(&m, f);
-    CHECK(tl_decode(f, TL_FRAME_LEN, &d) == TL_OK, "décodage refusé");
+    CHECK(tl_decode(f, TL_FRAME_LEN, &d) == TL_OK, "decodage KO sur une trame valide");
     CHECK(d.temp_centi == -1234 && d.seq == 42, "aller-retour incorrect");
 }
 
@@ -48,6 +48,6 @@ int main(void)
     test_golden();
     test_reject_bad_crc();
     test_roundtrip();
-    printf(failures ? "C : %d échec(s)\n" : "C : OK\n", failures);
+    printf(failures ? "C : %d test(s) KO\n" : "C : OK\n", failures);
     return failures ? 1 : 0;
 }

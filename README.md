@@ -17,7 +17,7 @@ Le CRC (CRC-16/CCITT-FALSE) protège les 6 premiers octets. Le dépôt contient 
 | `spec/frame.md` | La spécification. C'est la référence. |
 | `c/` | Implémentation C99 et ses tests |
 | `py/` | Même API en Python et ses tests |
-| `vectors/` | Générateur des vecteurs dorés, avec un oracle indépendant (`binascii.crc_hqx`) |
+| `vectors/` | Générateur des vecteurs golden, avec un oracle indépendant (`binascii.crc_hqx`) |
 | `docs/` | Scripts des démos |
 | `Makefile` | `make test` lance tous les tests |
 

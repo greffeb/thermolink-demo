@@ -19,7 +19,7 @@ Le Python n'a pas le bug : seuls les tests C échouent.
 
 - [ ] Claude Code ≥ 2.1.277 (`claude --version`)
 - [ ] Aucun `CLAUDE.md` dans le dépôt ni dans un dossier parent
-- [ ] `git checkout demo/s1 && make test` : 6 échecs côté C
+- [ ] `git checkout demo/s1 && make test` : 6 tests KO côté C
 - [ ] Un chat ouvert dans le navigateur (claude.ai ou autre), conversation vide
 - [ ] Police du terminal agrandie, assez pour le fond de la salle
 - [ ] Enregistrer une exécution complète en vidéo (plan B)

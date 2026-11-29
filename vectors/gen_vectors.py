@@ -1,4 +1,4 @@
-"""Génère les vecteurs dorés à partir de la spec, avec un oracle indépendant.
+"""Génère les vecteurs golden à partir de la spec, avec un oracle indépendant.
 
 L'oracle est binascii.crc_hqx (CRC-CCITT de la bibliothèque standard),
 pas le code de py/ : si les deux implémentations se trompent de la même
@@ -31,7 +31,7 @@ def main():
     vectors = [dict(name=n, **p, frame=frame(**p).hex()) for n, p in CASES]
     (ROOT / "vectors" / "golden.json").write_text(json.dumps(vectors, indent=2) + "\n")
 
-    lines = ["/* Généré par vectors/gen_vectors.py, ne pas éditer. */",
+    lines = ["/* Genere par vectors/gen_vectors.py, ne pas editer. */",
              "#ifndef GOLDEN_H", "#define GOLDEN_H", '#include "thermolink.h"',
              "typedef struct { const char *name; tl_msg_t msg; uint8_t frame[TL_FRAME_LEN]; } golden_t;",
              "static const golden_t golden[] = {"]
@@ -40,7 +40,7 @@ def main():
         lines.append(f'    {{"{v["name"]}", {{{v["ver"]}, {v["seq"]}, {v["temp"]}, {v["status"]}}}, {{{b}}}}},')
     lines += ["};", "#define GOLDEN_COUNT (sizeof golden / sizeof golden[0])", "#endif", ""]
     (ROOT / "c" / "golden.h").write_text("\n".join(lines))
-    print(f"{len(vectors)} vecteurs écrits")
+    print(f"golden.json : {len(vectors)} vecteurs")
 
 
 if __name__ == "__main__":

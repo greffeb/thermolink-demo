@@ -1,4 +1,4 @@
-/* Généré par vectors/gen_vectors.py, ne pas éditer. */
+/* Genere par vectors/gen_vectors.py, ne pas editer. */
 #ifndef GOLDEN_H
 #define GOLDEN_H
 #include "thermolink.h"
