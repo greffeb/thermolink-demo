@@ -2,7 +2,7 @@
 
 uint16_t tl_crc16(const uint8_t *data, size_t len)
 {
-    uint16_t crc = 0xFFFFu;
+    uint16_t crc = 0x0000u;
     for (size_t i = 0; i < len; i++) {
         crc ^= (uint16_t)((uint16_t)data[i] << 8);
         for (int b = 0; b < 8; b++) {
