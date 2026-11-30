@@ -56,18 +56,25 @@ git clone https://github.com/greffeb/thermolink-demo.git
 cd thermolink-demo
 ```
 
-### 4. Compiler et tester (à chaque nouveau terminal)
+### 4. Ajouter MSYS2 au PATH (une seule fois)
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', 'C:\msys64\ucrt64\bin;C:\msys64\usr\bin;' + [Environment]::GetEnvironmentVariable('Path', 'User'), 'User')
+```
+
+Puis **redémarrer Windows**, pour que toutes les applications voient le nouveau PATH, y compris un agent de codage (OpenCode, Claude Code…) lancé normalement.
+
+Ce réglage est permanent et vaut pour votre compte : les outils MSYS2 (dont `python3`) passent avant ceux du PATH utilisateur. Pour l'annuler, retirer ces deux dossiers dans « Modifier les variables d'environnement pour votre compte ».
+
+### 5. Compiler et tester
 
 Depuis le dossier `thermolink-demo` :
 
 ```powershell
-$env:Path = "C:\msys64\ucrt64\bin;C:\msys64\usr\bin;$env:Path"
 make test
 ```
 
 Résultat attendu sur `main` : `C : OK` et `8 passed`. Sur la branche `demo/s1` (`git switch demo/s1`), l'échec est volontaire.
-
-La première ligne ne vaut que pour le terminal courant et ne modifie pas Windows. Elle fait passer les outils MSYS2 avant les autres, ce qui évite les conflits avec un autre `gcc`, un autre Python ou des DLL installées par d'autres logiciels. Pour qu'un agent de codage (Claude Code, OpenCode…) puisse compiler, le lancer **depuis ce même terminal**.
 
 ### En cas de problème
 
@@ -75,7 +82,7 @@ La première ligne ne vaut que pour le terminal courant et ne modifie pas Window
 Get-Command gcc, make, python3 | Select-Object Name, Source
 ```
 
-Les trois chemins doivent commencer par `C:\msys64`. Sinon, relancer la ligne `$env:Path` de l'étape 4.
+Les trois chemins doivent commencer par `C:\msys64`. Sinon, vérifier l'étape 4 et redémarrer Windows. Si c'est toujours le cas, une autre installation placée dans le PATH système passe avant.
 
 ## Commandes
 
