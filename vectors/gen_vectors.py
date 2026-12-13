@@ -29,7 +29,7 @@ def frame(ver, seq, temp, status):
 def main():
     assert binascii.crc_hqx(b"123456789", 0xFFFF) == 0x29B1
     vectors = [dict(name=n, **p, frame=frame(**p).hex()) for n, p in CASES]
-    (ROOT / "vectors" / "golden.json").write_text(json.dumps(vectors, indent=2) + "\n")
+    (ROOT / "vectors" / "golden.json").write_text(json.dumps(vectors, indent=2) + "\n", newline="\n")
 
     lines = ["/* Genere par vectors/gen_vectors.py, ne pas editer. */",
              "#ifndef GOLDEN_H", "#define GOLDEN_H", '#include "thermolink.h"',
@@ -39,7 +39,7 @@ def main():
         b = ", ".join(f"0x{x:02X}" for x in bytes.fromhex(v["frame"]))
         lines.append(f'    {{"{v["name"]}", {{{v["ver"]}, {v["seq"]}, {v["temp"]}, {v["status"]}}}, {{{b}}}}},')
     lines += ["};", "#define GOLDEN_COUNT (sizeof golden / sizeof golden[0])", "#endif", ""]
-    (ROOT / "c" / "golden.h").write_text("\n".join(lines))
+    (ROOT / "c" / "golden.h").write_text("\n".join(lines), newline="\n")
     print(f"golden.json : {len(vectors)} vecteurs")
 
 
