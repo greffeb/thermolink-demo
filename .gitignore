@@ -1,3 +1,7 @@
 build/
 __pycache__/
 .pytest_cache/
+test_c
+test_c.exe
+test_stream
+test_stream.exe

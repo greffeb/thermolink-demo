@@ -16,7 +16,7 @@ Le CRC (CRC-16/CCITT-FALSE) protège les 6 premiers octets. Le dépôt contient 
 |---|---|
 | `spec/` | Les spécifications. C'est la référence. |
 | `py/` | Implémentation Python et ses tests : le fil rouge des TP |
-| `c/` | Même API en C99 et ses tests (facultatif, voir l'annexe) |
+| `c/` | Même API en C99 et ses tests (voir « La version C ») |
 | `vectors/` | Générateur des vecteurs golden, avec un oracle indépendant (`binascii.crc_hqx`) |
 | `tp/` | Les fiches TP |
 
@@ -88,7 +88,7 @@ python vectors/gen_vectors.py # régénère vectors/golden.json et c/golden.h
 |---|---|
 | `main` | Tout est vert |
 | `demo/s1` (branche) | Bug CRC volontaire, pour le TP 1 |
-| `demo/s2` (branche) | Point de départ du TP 2 |
+| `demo/s2` (branche) | Point de départ du TP 2 (C et Python) |
 | `s1-ref` (tag) | Ancienne référence de la séance 1 (version C) |
 
 ## Volontairement absent
@@ -99,22 +99,31 @@ python vectors/gen_vectors.py # régénère vectors/golden.json et c/golden.h
 
 Aucun code client ni donnée Elsys dans un modèle gratuit ou un serveur MCP tiers. Ce dépôt est public : ne rien y pousser de confidentiel.
 
-## Annexe facultative : la version C
+## La version C (facultative)
 
-Les TP n'en ont pas besoin. Pour compiler la version C sous Windows, il faut `gcc` et `make`, par exemple via MSYS2 :
+La démo de la séance 2 est en C, et le TP 2 peut se faire en C. Il faut alors un `gcc` dans le PATH. `make` n'est pas nécessaire.
+
+Vérifier d'abord : `gcc --version` dans PowerShell. Si la commande répond, rien à installer.
+
+Sinon, deux possibilités :
+
+- **WinLibs** (gcc seul, plus léger) : `winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT`, puis fermer et rouvrir PowerShell et vérifier `gcc --version`. *Non testé sur un poste de l'agence.*
+- **MSYS2** (la procédure du TP 1, plus longue) :
 
 ```powershell
 winget install -e --id MSYS2.MSYS2
 C:\msys64\usr\bin\bash.exe -lc "pacman -Syu --noconfirm"
 C:\msys64\usr\bin\bash.exe -lc "pacman -Syu --noconfirm"
 C:\msys64\usr\bin\bash.exe -lc "pacman -S --needed --noconfirm make mingw-w64-ucrt-x86_64-gcc"
+[Environment]::SetEnvironmentVariable('Path', 'C:\msys64\ucrt64\bin;C:\msys64\usr\bin;' + [Environment]::GetEnvironmentVariable('Path', 'User'), 'User')
 ```
 
-La mise à jour est lancée deux fois : la première peut s'interrompre après avoir mis à jour le cœur de MSYS2. Ensuite, depuis le dossier du dépôt :
+Puis redémarrer Windows. Si OpenCode était ouvert, le relancer : sinon l'agent ne trouvera pas `gcc`.
+
+Tests C de la trame, depuis le dossier du dépôt :
 
 ```powershell
-$env:MSYSTEM = "UCRT64"; $env:CHERE_INVOKING = "1"
-C:\msys64\usr\bin\bash.exe -lc "make test-c"
+gcc -std=c99 -Wall -Wextra -Werror -Ic -o test_c c/thermolink.c c/test_thermolink.c; .\test_c
 ```
 
-Résultat attendu : `C : OK`. Sous Linux ou WSL : `make test`.
+Résultat attendu : `C : OK`. Avec `make` (MSYS2, Linux, WSL) : `make test`.
