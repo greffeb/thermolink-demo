@@ -6,7 +6,7 @@ TEMP_MIN, TEMP_MAX = -4000, 12500
 
 
 def crc16(data: bytes) -> int:
-    crc = 0xFFFF
+    crc = 0x0000
     for byte in data:
         crc ^= byte << 8
         for _ in range(8):
