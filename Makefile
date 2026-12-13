@@ -2,13 +2,14 @@ ifeq ($(origin CC),default)
 CC = gcc
 endif
 CFLAGS ?= -std=c99 -Wall -Wextra -Werror
+PYTHON ?= python
 
 .PHONY: test test-c test-py vectors clean
 
 test: test-c test-py
 
 vectors:
-	python3 vectors/gen_vectors.py
+	$(PYTHON) vectors/gen_vectors.py
 
 test-c:
 	@mkdir -p build
@@ -16,7 +17,7 @@ test-c:
 	./build/test_c
 
 test-py:
-	python3 -m pytest -q
+	$(PYTHON) -m pytest -q
 
 clean:
 	rm -rf build
