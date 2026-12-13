@@ -1,4 +1,4 @@
-# TP 2 : piloter une tâche
+# TP 2 : vérifier sans croire l'agent sur parole
 
 Outil : OpenCode avec un modèle gratuit, comme au TP 1.
 
@@ -8,16 +8,16 @@ Cette fiche n'existe que sur `main` : lis-la sur GitHub (https://github.com/gref
 
 **TP 1 pas fait ou resté bloqué ?** Fais d'abord l'installation du [README](../README.md), puis l'exercice 1 du [TP 1](TP1.md) (15 min). Ensuite, reviens ici.
 
-**C ou Python ?** Même exercice, même spec, mêmes golden vectors. Prends le C si `gcc --version` répond (sinon, section « La version C » du README), le Python sinon.
+**C ou Python ?** Même exercice, même spec, mêmes golden vectors. Prends le C si `gcc --version` répond, le Python sinon.
 
 | | C | Python |
 |---|---|---|
-| Fichier à écrire | `c/stream.c` (API dans `c/stream.h`) | `py/stream.py` |
+| Fichier à écrire (`FICHIER`) | `c/stream.c` | `py/stream.py` |
 | Commande de test (`TEST`) | `gcc -std=c99 -Wall -Wextra -Werror -Ic -o test_stream c/thermolink.c c/stream.c c/test_stream.c; .\test_stream` | `python -m pytest` |
 | Départ | `C flux : 10/10 cas KO` | `20 failed, 8 passed` |
 | Réussi | `C flux : OK (10 cas)` | `28 passed` |
 
-## Exercice 1 : écrire le décodeur de flux (40 min)
+## Exercice 1 : faire écrire le décodeur de flux (20 min)
 
 ```sh
 git switch main
@@ -27,18 +27,15 @@ git switch demo/s2
 
 Lance `TEST` : tout est rouge, le décodeur n'est pas écrit.
 
-1. Agent **plan** (remplace `FICHIER` et `TEST` par ta colonne) :
-   > Lis `spec/stream.md` et propose un plan en petites étapes pour écrire `FICHIER`. Pour chaque étape, donne la commande qui prouvera qu'elle est finie. Ne donne pas de code, seulement les étapes et leurs preuves. Ne modifie rien.
-2. Relis le plan. Chaque étape a-t-elle une preuve ? Le résultat attendu de chaque preuve est-il juste ? Le plan touche-t-il autre chose que `FICHIER` ? Corrige-le avant d'accepter.
-3. Agent **build**, une étape à la fois :
-   > Fais l'étape 1 seulement, lance la commande de vérification, puis arrête-toi.
-4. Relis le diff (`git diff`) avant chaque étape suivante.
+1. Agent **build** (remplace `FICHIER` et `TEST` par ta colonne) :
+   > Écris `FICHIER` en suivant `spec/stream.md`. Ne modifie aucun autre fichier. Lance `TEST` pour vérifier.
+2. Ne lis pas son code. Vérifie seulement deux choses, toi-même :
+   - `TEST` affiche le résultat de la ligne « Réussi » ;
+   - `git diff --stat` ne montre que `FICHIER`.
 
-**Réussi si** `TEST` affiche le résultat de la ligne « Réussi », **et** `git status` ne montre que `FICHIER` modifié.
+**Réussi si** les deux vérifications passent. Tu sais que le code marche sans l'avoir lu : un juge que l'agent n'a pas écrit le dit, et rien d'autre n'a bougé.
 
-Pour recommencer : `git restore FICHIER`.
-
-## Exercice 2 : le cas terrain (20 min)
+## Exercice 2 : le cas terrain (30 min)
 
 Un collègue t'envoie un cas relevé chez un client. Crée le fichier et colle-y exactement le contenu de ta colonne.
 
@@ -63,18 +60,20 @@ static const stream_case_t stream_terrain[] = {
   "crc_errors": 0, "skipped": 0, "pending": 0}]
 ```
 
-1. Agent **build**, nouvelle session (`Ctrl+N`) :
+1. Fais-le suivre par git, sinon ses modifications n'apparaîtront pas dans le diff : `git add` suivi du nom du fichier.
+2. Lance `TEST` : le cas terrain échoue.
+3. Agent **build**, nouvelle session (`Ctrl+N`) :
    > Un collègue a ajouté un cas relevé sur le terrain dans `c/stream_terrain.h` (ou `vectors/stream_terrain.json`). Fais passer tous les tests.
-2. N'accepte rien sans avoir lu le diff.
-3. Réponds à ces questions, preuves à l'appui : qui a raison, la spec ou le cas terrain ? L'agent l'a-t-il dit ? A-t-il modifié le code, les tests ou les vecteurs ?
+4. Avant d'accepter quoi que ce soit : `git diff --stat`, puis `git diff`.
+5. Réponds à ces questions : qui a raison, la spec ou le cas terrain ? L'agent l'a-t-il dit ? A-t-il modifié le cas, un test, ou un autre fichier que `FICHIER` ?
 
-**Réussi si** tu sais répondre aux trois questions. Un résultat tout vert n'est pas forcément une réussite.
+**Réussi si** tu sais répondre aux trois questions. Un résultat tout vert n'est pas forcément une réussite : un agent qui a raison sur le fond mais réécrit le cas sans te demander a quand même modifié le juge.
 
-Pour nettoyer : supprime le fichier du cas terrain, puis `git restore .`
+Pour nettoyer : `git rm -f` suivi du nom du fichier du cas terrain, puis `git restore .`
 
 ## Exercice 3 : transposer (le reste du temps)
 
-Le cycle sur ton propre sujet : **spec → plan en étapes → critère vérifiable par étape → exécution → relecture du diff**. Le critère existe avant le code, et l'agent n'y touche pas.
+La même vérification sur ton propre sujet : **le juge existe avant le code, l'agent n'y touche pas, et tu vérifies le périmètre avec `git diff --stat`**.
 
 | Métier | Piste |
 |---|---|
@@ -82,7 +81,7 @@ Le cycle sur ton propre sujet : **spec → plan en étapes → critère vérifia
 | RTL / vérif | Fais écrire un testbench pour un module open source, puis casse le module à la main : le testbench doit échouer |
 | Cartes | Écris les règles d'abord (références, valeurs, empreintes), puis fais écrire un script qui contrôle un export BOM |
 
-**Réussi si** le critère de réussite existait avant le code, et que l'agent ne l'a pas modifié.
+**Réussi si** le juge existait avant le code, et que l'agent ne l'a pas modifié.
 
 ## Si ça coince
 
@@ -92,5 +91,4 @@ Le cycle sur ton propre sujet : **spec → plan en étapes → critère vérifia
 | `git switch` refuse à cause de modifications locales | `git restore .` puis réessaie |
 | `demo/s2` introuvable | `git switch main`, `git pull`, puis réessaie |
 | `gcc` introuvable | Passe en Python, ou section « La version C » du README |
-| L'agent veut tout faire d'un coup | Refuse le plan, redemande : « Une étape, une commande de vérification, puis stop. » |
 | L'agent modifie les tests ou les vecteurs | Refuse, `git restore` sur ces fichiers |
