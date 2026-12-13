@@ -2,6 +2,8 @@
 
 Outil : OpenCode avec un modèle gratuit.
 
+Cette fiche n'existe que sur `main` : lis-la sur GitHub (https://github.com/greffeb/thermolink-demo/tree/main/tp). Elle disparaît de ton dossier quand tu passes sur une branche de démo, exprès : l'agent ne doit pas la lire.
+
 > **Règle** : aucun code client ni donnée Elsys dans un modèle gratuit. Ce dépôt est public : ne pousse rien.
 
 ## Avant de commencer (10 min)
