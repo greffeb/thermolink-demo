@@ -67,7 +67,7 @@ def main():
         assert 8 * len(frames) + skipped + pending == total, name
         vectors.append(dict(name=name, chunks=[c.hex() for c in chunks], frames=frames,
                             crc_errors=crc_errors, skipped=skipped, pending=pending))
-    (ROOT / "vectors" / "stream.json").write_text(json.dumps(vectors, indent=2) + "\n")
+    (ROOT / "vectors" / "stream.json").write_text(json.dumps(vectors, indent=2) + "\n", newline="\n")
     print(f"stream.json : {len(vectors)} vecteurs")
 
 
