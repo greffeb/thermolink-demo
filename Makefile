@@ -16,7 +16,7 @@ test-c:
 	./build/test_c
 
 test-py:
-	cd py && python3 -m pytest -q
+	python3 -m pytest -q
 
 clean:
 	rm -rf build
