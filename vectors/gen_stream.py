@@ -68,7 +68,24 @@ def main():
         vectors.append(dict(name=name, chunks=[c.hex() for c in chunks], frames=frames,
                             crc_errors=crc_errors, skipped=skipped, pending=pending))
     (ROOT / "vectors" / "stream.json").write_text(json.dumps(vectors, indent=2) + "\n", newline="\n")
-    print(f"stream.json : {len(vectors)} vecteurs")
+
+    lines = ["/* Genere par vectors/gen_stream.py, ne pas editer. */",
+             "/* Le type stream_case_t est defini dans c/test_stream.c. */",
+             "static const stream_case_t stream_golden[] = {"]
+    lines += [c_case(v) for v in vectors]
+    lines += ["};", "#define STREAM_GOLDEN_COUNT (sizeof stream_golden / sizeof stream_golden[0])", ""]
+    (ROOT / "c" / "stream_golden.h").write_text("\n".join(lines), newline="\n")
+    print(f"stream.json, stream_golden.h : {len(vectors)} vecteurs")
+
+
+def c_case(v):
+    """Un cas au format stream_case_t (c/test_stream.c)."""
+    data = b"".join(bytes.fromhex(c) for c in v["chunks"])
+    hexa = ", ".join(f"0x{x:02X}" for x in data)
+    sizes = ", ".join(str(len(bytes.fromhex(c))) for c in v["chunks"])
+    frames = ", ".join(f'{{{f["ver"]}, {f["seq"]}, {f["temp"]}, {f["status"]}}}' for f in v["frames"])
+    return (f'    {{"{v["name"]}", {{{hexa}}}, {len(data)}, {{{sizes}}}, {len(v["chunks"])},\n'
+            f'     {{{frames}}}, {len(v["frames"])}, {v["crc_errors"]}, {v["skipped"]}, {v["pending"]}}},')
 
 
 if __name__ == "__main__":
