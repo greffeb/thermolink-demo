@@ -1,0 +1,218 @@
+[
+  {
+    "name": "une_trame",
+    "chunks": [
+      "a5010108660078f1"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 1,
+        "temp": 2150,
+        "status": 0
+      }
+    ],
+    "crc_errors": 0,
+    "skipped": 0,
+    "pending": 0
+  },
+  {
+    "name": "trois_trames",
+    "chunks": [
+      "a5010108660078f1a501020870004af8a50103fb2e039b9d"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 1,
+        "temp": 2150,
+        "status": 0
+      },
+      {
+        "ver": 1,
+        "seq": 2,
+        "temp": 2160,
+        "status": 0
+      },
+      {
+        "ver": 1,
+        "seq": 3,
+        "temp": -1234,
+        "status": 3
+      }
+    ],
+    "crc_errors": 0,
+    "skipped": 0,
+    "pending": 0
+  },
+  {
+    "name": "bruit_avant",
+    "chunks": [
+      "00ff133742a5010108660078f1"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 1,
+        "temp": 2150,
+        "status": 0
+      }
+    ],
+    "crc_errors": 0,
+    "skipped": 5,
+    "pending": 0
+  },
+  {
+    "name": "bruit_apres",
+    "chunks": [
+      "a5010108660078f100ff133742"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 1,
+        "temp": 2150,
+        "status": 0
+      }
+    ],
+    "crc_errors": 0,
+    "skipped": 5,
+    "pending": 0
+  },
+  {
+    "name": "crc_faux",
+    "chunks": [
+      "a5010108660078f0a501020870004af8"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 2,
+        "temp": 2160,
+        "status": 0
+      }
+    ],
+    "crc_errors": 1,
+    "skipped": 8,
+    "pending": 0
+  },
+  {
+    "name": "faux_depart",
+    "chunks": [
+      "a500a5010108660078f1"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 1,
+        "temp": 2150,
+        "status": 0
+      }
+    ],
+    "crc_errors": 1,
+    "skipped": 2,
+    "pending": 0
+  },
+  {
+    "name": "sof_dans_trame",
+    "chunks": [
+      "a501a509c400145aa501020870004af8"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 165,
+        "temp": 2500,
+        "status": 0
+      },
+      {
+        "ver": 1,
+        "seq": 2,
+        "temp": 2160,
+        "status": 0
+      }
+    ],
+    "crc_errors": 0,
+    "skipped": 0,
+    "pending": 0
+  },
+  {
+    "name": "coupee_en_deux",
+    "chunks": [
+      "a50101",
+      "08660078f1a501020870004af8"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 1,
+        "temp": 2150,
+        "status": 0
+      },
+      {
+        "ver": 1,
+        "seq": 2,
+        "temp": 2160,
+        "status": 0
+      }
+    ],
+    "crc_errors": 0,
+    "skipped": 0,
+    "pending": 0
+  },
+  {
+    "name": "octet_par_octet",
+    "chunks": [
+      "a5",
+      "01",
+      "01",
+      "08",
+      "66",
+      "00",
+      "78",
+      "f1",
+      "a5",
+      "01",
+      "02",
+      "08",
+      "70",
+      "00",
+      "4a",
+      "f8"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 1,
+        "temp": 2150,
+        "status": 0
+      },
+      {
+        "ver": 1,
+        "seq": 2,
+        "temp": 2160,
+        "status": 0
+      }
+    ],
+    "crc_errors": 0,
+    "skipped": 0,
+    "pending": 0
+  },
+  {
+    "name": "fin_incomplete",
+    "chunks": [
+      "a5010108660078f1a501020870"
+    ],
+    "frames": [
+      {
+        "ver": 1,
+        "seq": 1,
+        "temp": 2150,
+        "status": 0
+      }
+    ],
+    "crc_errors": 0,
+    "skipped": 0,
+    "pending": 5
+  }
+]
